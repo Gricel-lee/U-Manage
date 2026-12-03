@@ -8,13 +8,13 @@ A single approach often serves more than one purpose, so it can be described by 
 
 The app is a static website: plain HTML, CSS and JavaScript with no build step and no server-side code. Spreadsheets are read in the browser and are never uploaded anywhere.
 
-![Compare view](assets/app-compare.png)
+![Compare view](app/assets/app-compare.png)
 
 ## Quick start
 
 ```bash
-git clone <repository-url>
-cd <repository>
+git clone https://github.com/Gricel-lee/U-Manage.git
+cd U-Manage/app
 npm start            # or: python3 -m http.server 8000
 ```
 
@@ -42,13 +42,13 @@ Open <http://localhost:8000/>. The bundled data set loads automatically; select 
 
 | Classification framework map | Problems found in a file |
 | --- | --- |
-| ![Classification framework map](assets/app-map.png) | ![Problem report](assets/app-file-errors.png) |
+| ![Classification framework map](app/assets/app-map.png) | ![Problem report](app/assets/app-file-errors.png) |
 | **Compare view with evidence** | **Classification framework reference** |
-| ![Compare view with evidence](assets/app-compare-evidence.png) | ![Classification framework reference](assets/app-reference.png) |
+| ![Compare view with evidence](app/assets/app-compare-evidence.png) | ![Classification framework reference](app/assets/app-reference.png) |
 
 ## Running it locally
 
-The page loads its data files over HTTP, so it must be served by a web server. Opening `index.html` directly from disk will not load the data.
+Run these commands from the `app/` folder. The page loads its data files over HTTP, so it must be served by a web server. Opening `index.html` directly from disk will not load the data.
 
 With Node.js 18 or later:
 
@@ -118,7 +118,7 @@ You can link to a specific view by adding parameters to the address:
 
 ## Changing the classification framework
 
-All dimensions, categories and definitions live in [`src/taxonomy.js`](src/taxonomy.js). For each dimension you can set:
+All dimensions, categories and definitions live in [`app/src/taxonomy.js`](app/src/taxonomy.js). For each dimension you can set:
 
 - `kind: "ordinal"` to show its categories as a scale (each category needs a `level`);
 - `multi: true` to allow several categories per cell.
@@ -126,6 +126,8 @@ All dimensions, categories and definitions live in [`src/taxonomy.js`](src/taxon
 Validation, all views and the CSV template follow this file automatically.
 
 ## Tests
+
+From the `app/` folder:
 
 ```bash
 npm test             # or: node --test tests/
@@ -154,6 +156,8 @@ The repository includes two GitHub Actions workflows:
 On a free GitHub plan, Pages requires the repository to be public. Because the app is static, any other static host (Netlify, Vercel, a university web server) works too: copy `index.html`, `styles.css`, `src/`, `vendor/` and `data/`.
 
 ## Project structure
+
+All app files are in `app/`:
 
 ```
 index.html            page layout
